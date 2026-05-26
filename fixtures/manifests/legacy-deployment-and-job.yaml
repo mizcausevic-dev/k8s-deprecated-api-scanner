@@ -1,0 +1,15 @@
+apiVersion: apps/v1beta1
+kind: Deployment
+metadata:
+  name: web
+  namespace: production
+spec:
+  replicas: 3
+---
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: nightly-cleanup
+  namespace: production
+spec:
+  schedule: "0 1 * * *"
